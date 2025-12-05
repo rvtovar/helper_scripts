@@ -1,0 +1,14 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gcc-clang-cmake-vcpkg:latest
+    container_name: gcc-clang-dev
+    tty: true
+    environment:
+      - VCPKG_ROOT=/opt/vcpkg
+    volumes:
+      # Mount current directory into /workspace in the container (customize as needed)
+      - ${PROJECT_DIR:-.}:/workspace
+    working_dir: /workspace
